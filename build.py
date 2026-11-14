@@ -317,17 +317,22 @@ def finish_pages(directory, is_note=False, macros=None, footnotes="margin", meta
                 preprints.set("id", list_id)
                 preprints.set("reversed", "reversed")
                 preprints.set("start", str(len(preprints.findall("li"))))
-        profile = document.get_element_by_id("home-profile", None)
-        if profile is not None:
-            introduction = profile.getparent()
-            introduction.remove(profile)
-            profile.set("class", profile.get("class", "") + " profile-sidebar")
-            profile.set("role", "complementary")
-            profile.set("aria-label", "About Jie Fu and contact information")
+        for sidebar_id, label in (
+            ("home-profile", "About Jie Fu and contact information"),
+            ("activities-poster", "YMSC workshop poster"),
+        ):
+            sidebar = document.get_element_by_id(sidebar_id, None)
+            if sidebar is None:
+                continue
+            parent = sidebar.getparent()
+            parent.remove(sidebar)
+            sidebar.set("class", sidebar.get("class", "") + " right-sidebar")
+            sidebar.set("role", "complementary")
+            sidebar.set("aria-label", label)
             page = document.xpath('//*[contains(concat(" ", normalize-space(@class), " "), " ptx-page ")]')[0]
-            page.append(profile)
-            if not len(introduction) and not (introduction.text or "").strip():
-                introduction.getparent().remove(introduction)
+            page.append(sidebar)
+            if not len(parent) and not (parent.text or "").strip():
+                parent.getparent().remove(parent)
         if not is_note:
             for node in document.xpath('//*[contains(concat(" ", normalize-space(@class), " "), " treebuttons ") or contains(concat(" ", normalize-space(@class), " "), " ptx-content-footer ")]'):
                 node.getparent().remove(node)
@@ -449,6 +454,11 @@ def verify(notes):
                     broken.append({"page": path.relative_to(OUT).as_posix(), key: value})
         if document.xpath('//select | //iframe') or (not enhanced and document.xpath('//input | //details | //*[@data-knowl]')):
             controls.append(path.relative_to(OUT).as_posix())
+    home = parsed(OUT / "home.html")
+    menu_path = '//*[@id="ptx-toc"]//a[@href]/@href'
+    shared_menu = home.xpath(menu_path)
+    if not shared_menu:
+        raise RuntimeError("The shared site menu is missing from Home")
     navigation = {}
     for path in pages:
         document = parsed(path)
@@ -457,9 +467,11 @@ def verify(notes):
         if kind:
             count = len(document.xpath('//*[contains(concat(" ", normalize-space(@class), " "), " treebuttons ")]'))
             navigation[path.relative_to(OUT).as_posix()] = {"format": kind, "reading_navigation": count > 0}
-            if kind == "site" and count:
-                raise RuntimeError("Reading navigation left on ordinary page: " + path.name)
-    home = parsed(OUT / "home.html")
+            if kind == "site":
+                if count:
+                    raise RuntimeError("Reading navigation left on ordinary page: " + path.name)
+                if document.xpath(menu_path) != shared_menu:
+                    raise RuntimeError("Shared site menu differs from Home: " + path.name)
     home_sections = [node.get("id") for node in home.xpath('//*[@id="home"]/section[@class="section"]')]
     expected_sections = ["home-research-interests", "home-publications", "home-preprints", "home-selected-notes"]
     if home_sections != expected_sections or len(home.xpath('//*[@id="home-profile"]')) != 1:

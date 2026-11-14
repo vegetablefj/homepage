@@ -41,7 +41,8 @@ PUBLICATION_ATTRIBUTES = {
     'html/navigation': {'logic', 'upbutton'},
     'html/tableofcontents': {'focused', 'preexpanded-levels'},
 }
-NOTE_FIELDS = {'slug', 'target', 'source', 'output', 'visibility', 'list_order',
+NOTE_CATEGORIES = ('basic', 'topic')
+NOTE_FIELDS = {'slug', 'target', 'source', 'output', 'visibility', 'category', 'list_order',
                'selected', 'selection_order', 'description_ptx', 'metadata', 'publication'}
 METADATA_FIELDS = {'footnotes', 'status', 'last_updated'}
 
@@ -106,6 +107,9 @@ def load_catalog(root=ROOT):
         visibility = note.setdefault('visibility', 'unlisted')
         if visibility not in ('public', 'unlisted', 'private'):
             raise ValueError(f'Invalid visibility for {slug}')
+        category = note.setdefault('category', 'topic')
+        if category not in NOTE_CATEGORIES:
+            raise ValueError(f'Invalid category for {slug}: expected basic or topic')
         selected = note.setdefault('selected', False)
         if not isinstance(selected, bool) or (selected and visibility != 'public'):
             raise ValueError(f'Only a public note can be selected: {slug}')
@@ -197,7 +201,7 @@ def _publication(root, note):
     return _xml_bytes(publication)
 
 
-def _listing(root, notes):
+def _listing(root, notes, *, wrap=False):
     if not notes:
         return _xml_bytes(etree.Element('p'))
     listing = etree.Element('ul')
@@ -212,6 +216,10 @@ def _listing(root, notes):
             url.append(deepcopy(child))
         for paragraph in _description(note.get('description_ptx', ''), note['slug']):
             item.append(paragraph)
+    if wrap:
+        paragraph = etree.Element('p')
+        paragraph.append(listing)
+        return _xml_bytes(paragraph)
     return _xml_bytes(listing)
 
 
@@ -242,6 +250,9 @@ def render_catalog(root=ROOT):
     selected = [n for n in listed if n['selected']]
     selected.sort(key=lambda n: n.get('selection_order', 1000000))
     files['source/generated/notes-list.ptx'] = _listing(root, listed)
+    for category in NOTE_CATEGORIES:
+        group = [n for n in listed if n['category'] == category]
+        files[f'source/generated/{category}-notes-list.ptx'] = _listing(root, group, wrap=True)
     files['source/generated/selected-notes-list.ptx'] = _listing(root, selected)
     return files
 

@@ -78,6 +78,39 @@ class CatalogControls(unittest.TestCase):
         selected = etree.fromstring(files['source/generated/selected-notes-list.ptx'])
         self.assertEqual(selected.xpath('li/p/alert/url/@href'), ['notes/third/third-notes.html'])
 
+    def test_notes_groups_preserve_listing_order_and_visibility(self):
+        self.data['notes'] += [
+            self.note('basic-later', category='basic', list_order=2),
+            self.note('basic-earlier', category='basic', list_order=0),
+            self.note('topic-earlier', category='topic', list_order=1),
+            self.note('hidden-basic', category='basic', visibility='unlisted', list_order=0),
+            self.note('hidden-topic', category='topic', visibility='unlisted', list_order=0),
+        ]
+        files = self.files()
+        for category, slugs in (
+                ('basic', ['basic-earlier', 'basic-later']),
+                ('topic', ['topic-earlier', 'first'])):
+            with self.subTest(category=category):
+                listing = etree.fromstring(files[f'source/generated/{category}-notes-list.ptx'])
+                self.assertEqual(listing.tag, 'p')
+                self.assertEqual(listing.xpath('ul/li/p/alert/url/@href'),
+                                 [f'notes/{slug}/{slug}-notes.html' for slug in slugs])
+
+    def test_empty_notes_group_uses_a_paragraph(self):
+        files = self.files()
+        basic = etree.fromstring(files['source/generated/basic-notes-list.ptx'])
+        self.assertEqual(basic.tag, 'p')
+        self.assertFalse(len(basic))
+        self.assertFalse((basic.text or '').strip())
+
+    def test_invalid_notes_category_is_rejected(self):
+        for value in ('advanced', None, ['basic']):
+            with self.subTest(category=value):
+                self.data['notes'][0]['category'] = value
+                self.save()
+                with self.assertRaisesRegex(ValueError, 'category'):
+                    load_catalog(self.root)
+
     def test_private_draft_is_never_opened_built_listed_or_given_metadata(self):
         private = {'slug': 'private-draft', 'source': str(self.outer / 'private/not-read.ptx'),
                    'visibility': 'private', 'metadata': {'last_updated': '2026-10-29'}}
@@ -165,6 +198,11 @@ class ExistingNoteMigration(unittest.TestCase):
         listing = etree.fromstring(files['source/generated/notes-list.ptx'])
         self.assertEqual(listing.xpath('li/p/alert/url/@href'), [notes[s]['entry'] for s in
             ['category-theory', 'cubic-fourfolds', 'nagata', 'fujita']])
+        basic = etree.fromstring(files['source/generated/basic-notes-list.ptx'])
+        topic = etree.fromstring(files['source/generated/topic-notes-list.ptx'])
+        self.assertEqual(basic.xpath('ul/li/p/alert/url/@href'), [notes['category-theory']['entry']])
+        self.assertEqual(topic.xpath('ul/li/p/alert/url/@href'),
+                         [notes[s]['entry'] for s in ['cubic-fourfolds', 'nagata', 'fujita']])
         self.assertEqual(etree.fromstring(files['source/generated/selected-notes-list.ptx']).tag, 'p')
 
     def test_numbering_and_reading_features_match_existing_notes(self):

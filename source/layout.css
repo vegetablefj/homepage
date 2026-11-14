@@ -178,6 +178,14 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
 /* The reading buttons form one centered group, independent of Contents. */
 #ptx-navbar .ptx-navbar-contents { position: relative; width: 100%; max-width: none; margin: 0; display: block; }
 #ptx-navbar .treebuttons { position: absolute; top: 0; left: 50%; right: auto; transform: translateX(-50%); margin: 0; width: max-content; }
+.site-page #ptx-toc-toggle .icon { display: inline-grid; place-items: center; font-size: 0; }
+.site-page #ptx-toc-toggle .icon::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background-color: currentColor;
+  box-shadow: 0 -4px currentColor, 0 4px currentColor;
+}
 .note-page .ptx-content-footer {
   width: max-content;
   max-width: calc(100% - 32px);
@@ -187,9 +195,10 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
   justify-content: center;
   gap: 8px;
 }
-/* Contents uses exactly the same horizontal geometry as the directory. */
+/* Align Contents with the directory and keep the Index next to Search. */
 @media (min-width: 801px) {
   #ptx-navbar .ptx-navbar-contents { position: relative; width: 100%; max-width: none; margin: 0; display: block; }
+  .note-page #ptx-navbar .index-button { position: absolute; top: 0; right: calc(var(--site-sidebar-left) + 48px); }
   #ptx-navbar #ptx-toc-toggle {
     position: absolute;
     top: 0;
@@ -216,16 +225,53 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
   .note-page #ptx-search-button .name { display: none; }
   .ptx-main > #ptx-content.ptx-content { width: calc(100% - 20px); padding-top: 24px; padding-bottom: 40px; }
 }
+#activities-2 { overflow-wrap: break-word; }
 .site-page #ptx-content li > .para { margin-top: .35em; margin-bottom: .35em; }
 .site-page #ptx-content li { margin-top: .8em; }
 .site-page #ptx-content .para > :is(ol, ul) { padding-inline-start: 1.5em; }
 .site-page #ptx-content .para > ol > li { padding-inline-start: 0; }
 .site-page #ptx-content a.external { font-weight: 500; }
 .site-page #ptx-content .alert { font-style: normal; }
+
+/* The masthead already names Research; keep the document heading accessible. */
+.site-page #research > h1.heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Share a label column sized to the longest author–year citation. */
+#research-references {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: .8em;
+}
+#research-references > * { grid-column: 1 / -1; }
+#research-references > .bib {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  grid-template-columns: subgrid;
+  align-items: start;
+  margin-top: .45em;
+}
+#research-references .bib > .bibitem,
+#research-references .bib > .bibitem + .bibentry {
+  display: block;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+#research-references .bibitem { white-space: nowrap; }
+#research-references .bibentry { overflow-wrap: anywhere; }
 #home > h1.heading { display: none; }
 #home-welcome { font-size: 24px; margin-top: 0; margin-bottom: 1em; }
-/* Home's profile shares the directory width without moving the text column. */
-#home-profile.profile-sidebar {
+/* The right sidebar shares the directory width without moving the text column. */
+.right-sidebar {
   position: absolute;
   top: 32px;
   left: calc(50% + 404px);
@@ -241,7 +287,7 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
   font-size: 13px;
   line-height: 1.6;
 }
-#home-profile .heading { display: none; }
+.right-sidebar .heading { display: none; }
 #home-profile img {
   display: block;
   width: 150px;
@@ -253,13 +299,15 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
 #home-profile a.external { font-weight: 500; }
 #home-profile .alert { font-style: normal; font-weight: 600; }
 #home-profile { overflow-wrap: anywhere; }
+#activities-poster img { display: block; width: 100%; height: auto; }
+#activities-poster .para { margin: 8px 0 0; }
 #ptx-sidebar.ptx-sidebar.hidden { display: none; }
 @media (min-width: 1280px) {
   #ptx-sidebar.ptx-sidebar:not(.hidden) { display: block; }
 }
 @media (max-width: 1279px) {
   :root { --auto-collapse-toc: yes; }
-  #home-profile.profile-sidebar {
+  .right-sidebar {
     position: static;
     width: calc(100% - 40px);
     max-width: 760px;
@@ -268,6 +316,7 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
     border-top: 1px solid var(--page-border-color, #ddd);
   }
   #home-profile img { margin-left: 0; }
+  #activities-poster { max-width: 320px; }
   .margin-notes { display: none; }
   #ptx-content .margin-note {
     position: static;
@@ -298,7 +347,7 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
   .site-page .sbsrow { flex-direction: column; gap: 18px; }
   .site-page .sbspanel { width: 100% !important; }
   .site-page .sbspanel:has(img) { max-width: 200px; }
-  #home-profile.profile-sidebar { width: calc(100% - 56px); }
+  .right-sidebar { width: calc(100% - 56px); }
 }
 .displaymath { overflow-x: auto; overflow-y: hidden; }
 @media print {
@@ -306,6 +355,7 @@ body.pretext { padding-top: var(--site-directory-top); padding-bottom: 0; box-si
   #ptx-masthead, #ptx-navbar { display: none; }
   #ptx-sidebar.ptx-sidebar { display: none; }
   .ptx-main > #ptx-content.ptx-content { width: 100%; max-width: none; padding: 0; }
+  .site-page .right-sidebar { position: static; margin: 24px 0 0; break-inside: avoid; }
 }
 /* Readable writing guides, generated from the downloadable Markdown sources. */
 .guide-download {

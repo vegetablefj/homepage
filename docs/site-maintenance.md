@@ -39,6 +39,8 @@ Use `--check` to detect stale generated configuration without writing it. Titles
 
 The catalog retains four Notes entries and an empty Home selection. `visibility: "public"` publishes and lists a note; `visibility: "unlisted"` publishes it without a Notes entry. `selected: true` separately selects a published note for Home; keep it false unless the owner selects that note.
 
+For listed notes, `category: "basic"` places the entry under Basic Notes, and `category: "topic"` (the default) places it under Topic Notes. `list_order` controls ordering within each group. The category does not affect visibility or Home selection.
+
 Both public and unlisted sources are public when committed to a public repository; both sets of generated pages are public when deployed. A review label such as “Local draft” describes editorial status and does not control access. Unpublished manuscripts and private backups belong outside the public repository. Excluding a build cannot make tracked source files private.
 
 Keep review status and explicit update dates under `metadata`. Rebuilding does not advance dates. Keep the declared reader, scope, source choices, and unresolved mathematical questions in the note's `brief.md`; link to its preface and bibliography when useful. See the [brief template](note-brief-template.md).
