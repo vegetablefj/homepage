@@ -10,11 +10,14 @@ Mathematical correctness, the author's intended claim, clarity, and concision ta
 
 Inspect the changed text for concrete defects: a property assigned to the wrong object; a qualifier that strengthens the result; an unclear antecedent; a stock phrase replacing a reason; a renamed object; or an unverified attribution. Correct each defect in context. Never apply the word lists as blind replacements.
 
-Prefer existing nouns, verbs, and modifiers for the same concept. Before introducing an expression, check the manuscript or a supplied reference for an accurate established formulation. A new substantive word must have a reason, even if used once. Do not propagate an incidental new word across the manuscript. Preserve the mathematical scope of borrowed terminology without copying distinctive sentences or importing extra hypotheses.
+Prefer established mathematical expressions and consistent wording for the same concept. Plain phrases may recur when they express the same relation accurately. Before introducing an expression, check the manuscript or a supplied reference for an accurate established formulation. A new substantive word must have a reason, even if used once. Do not propagate an incidental new word across the manuscript. Preserve the mathematical scope of borrowed terminology without copying distinctive sentences or importing extra hypotheses.
+
+During a substantial language review, compare difficult passages with author-approved prose or a passage serving the same purpose in a relevant source. Examine how these passages introduce objects, arrange formulas, and connect deductions.
 
 ## Objects, notation, and logical relations
 
-- In one context, use one symbol for an object and do not assign it to a different object. Retain useful local notation with a clear scope. Review temporary research notation at the final stage, including letter reuse, case, typeface, indices, and subscripts; do not replace clear established notation solely because it is simple.
+- In one context, use one symbol for an object and do not assign it to a different object. Keep notation local to where it is useful. For a single calculation, prefer the original expression or introduce shorthand in the proof. Use visibly distinct notation for unrelated quantities when confusion is likely. Related quantities may share a letter with indices when this makes their relation clearer. Review temporary research notation at the final stage, including letter reuse, case, typeface, indices, and subscripts; do not replace clear established notation solely because it is simple.
+- Introduce a new symbol when it clarifies a statement or simplifies repeated references. Give each choice of letter a reason, even for an ordinary letter. Use a convention, the type or role of the object, or a relation to notation already in use. For example, `$H\leq G$` is familiar notation for a subgroup of $G$, and `$K=\ker f$` is a useful abbreviation when the kernel recurs and $K$ is unambiguous. For a single occurrence, `$\ker f$` usually suffices. Use unfamiliar capitals, special typefaces, and stacked accents only when they convey a useful distinction. A familiar convention is a sufficient reason to choose a letter.
 - Define variables before use, with their domains and dependencies. Check implicit conditions for division, convergence, integrability, invertibility, regularity, and limiting or degenerate cases. A statement should be self-contained under explicit global conventions without repeating all of them.
 - Quantifiers must constrain the intended objects. `Choose $j\ne1$` concerns indices; `Choose $j$ such that $\lambda_j\ne\lambda_1$` concerns values. Use `respectively` only for a genuine ordered correspondence.
 - Check the bearer of every predicate. A classification of stable objects is not a stable classification. Properties of members do not automatically pass to their collection, parameter space, image, quotient, or invariant. Distinguish representatives from equivalence classes, action maps from image groups, and lattices from their real or complex spans. For kernels, intersections, or fixed lattices, identify the actual representatives or maps used. Preserve unambiguous accepted shorthand; do not remove necessary hypotheses to avoid repetition.
@@ -26,13 +29,15 @@ Prefer existing nouns, verbs, and modifiers for the same concept. Before introdu
 
 ## Sentences and vocabulary
 
-Write restrained mathematical prose. State the object, conditions, conclusion, and reason directly. Each paragraph should develop one mathematical point. Avoid literary or promotional language and engineering metaphors used in place of mathematical relations. Technical uses of `module`, `scheme`, `input`, or a similar word remain valid in their fields.
+Write restrained mathematical prose. State the object, conditions, conclusion, and reason directly. Avoid literary or promotional language and engineering metaphors used in place of mathematical relations. Technical uses of `module`, `scheme`, `input`, or a similar word remain valid in their fields.
+
+Keep paragraphs focused on one mathematical point and break up long, uninterrupted blocks of prose. In an extended proof, start a new paragraph at each substantive change of case, intermediate claim, or stage of the argument. Keep short deductions together with the reasoning that supports them. Mark actual paragraph breaks in LaTeX with a blank line.
 
 Keep established names in abstracts, conclusions, and later restatements. If the object is $G$, use $G$ or `the group $G$`; do not invent `the action group` because the paragraph discusses its action. Say `$G$ acts on $X$`. Likewise, if $W$ is already specified, `a basis of $W$` usually suffices; do not repeatedly add `invariant` or italicize ordinary technical properties.
 
-Keep modifiers next to the objects they qualify. Split an overloaded sentence into its assumptions, choice, and conclusion when needed. Do not chain several choices and conclusions through comma insertions, but retain grammatical commas. Prefer periods and simple commas to long semicolon chains. Do not mechanically break a direct inference into several sentences or repeat the same subject unnecessarily.
+Keep modifiers next to the objects they qualify. In explanatory prose, include properties that help the sentence's immediate purpose, and introduce further properties where they are used. Retain qualifications that determine the scope of a statement. Split an overloaded sentence into its assumptions, choice, and conclusion when needed. Do not chain several choices and conclusions through comma insertions, but retain grammatical commas. Prefer periods and simple commas to long semicolon chains. Do not mechanically break a direct inference into several sentences or repeat the same subject unnecessarily.
 
-Check whether `it`, `this`, `the map`, `the space`, or `the resulting object` has a unique antecedent in the nearby text. If two candidates remain, use the established symbol or name; if the intended object is unknown, report the ambiguity. Prefer established symbols to repeated verbal descriptions, and avoid inventing new names merely to vary references.
+Check whether `it`, `this`, `the map`, `the space`, or `the resulting object` has a unique antecedent in the nearby text. If two candidates remain, use the established symbol or name; if the intended object is unknown, report the ambiguity. Prefer established symbols to repeated verbal descriptions, and avoid inventing new names merely to vary references. When a stock phrase obscures a deduction, state or cite the equalities or implications needed. Omit commentary that merely restates a displayed relation.
 
 Prefer `classification of finite groups` to a newly coined `finite-group classification`. Use prepositions or a full sentence when they clarify the scope of modifiers. Preserve established expressions such as `group action`, accurate existing compounds, and grammatically necessary hyphens. Do not mechanically replace every noun modifier or compound.
 
@@ -42,20 +47,26 @@ Describe what has been proved or computed and its exact scope. A sentence about 
 
 - Use mathematical notation for objects, maps, hypotheses, relations, and calculations, including within explanatory paragraphs. Let prose explain choices, reasons, and connections. Display long expressions, connected derivations, and important equalities; preserve meaningful numbered displays. Keep ordinary vocabulary outside mathematics, and do not move a long formula inline merely to reduce the number of displays.
 - Treat formulas as parts of complete sentences, with grammar and punctuation. Explain non-obvious steps in a calculation, and avoid packing unrelated formulas side by side with `\qquad`. A modest increase in inline line height is acceptable when it improves readability.
+- Put separate hypotheses, domain restrictions, and index ranges in the prose immediately before or after a display. Use `for` or `whenever` for the range of an assertion and `where` to specify notation or parameters. For example, write `For every $x\in U$, we have \[f(x)=0.\]` in place of `\[f(x)=0 \qquad (x\in U).\]`. Keep conditions within a formula when they are part of its structure, as in a piecewise definition or set-builder notation. Make clear which assertion each condition governs.
 - Make brackets express the correct scope, including following exponents. Use ordinary brackets for short expressions and `\left` / `\right` only when height requires them, checking matching pairs. Ordered pairs, coordinates, bilinear pairings, and rank-one lattices may require different delimiters.
-- Use a slash or `\frac` for a simple inline fraction as clarity permits. Normally use `\frac` in displays; do not shrink it with `\tfrac` without a reason. Use `\dfrac` only when it helps recognition. Judge each formula rather than imposing one size everywhere.
+- Use a slash or `\frac` for a simple inline fraction as clarity permits. Normally use `\frac` in displays; do not shrink it with `\tfrac` without a reason. Use `\dfrac` only when it helps recognition. Judge each formula rather than imposing one size everywhere. Keep a single formula on one line when it fits and reads naturally. A display that barely exceeds the line width may use a slightly smaller font if it remains easy to read.
 - Preserve macros, labels, citation keys, numbering, and environment types during local editing. Write paths with `\path{...}` rather than `\texttt{...}`, and state the archive root when needed.
+- Keep typography consistent with the surrounding text. Let prose and titles wrap naturally. If a line or page break is especially awkward, first try a small change in wording or order. Leave the break as it is if that does not help.
 - Keep LaTeX source in natural paragraphs. Do not put each sentence or phrase on a separate line, add empty lines inside a paragraph, or use `\\` or `\newline` for visual prose breaks. Displays, lists, and theorem environments retain their own structure. Do not split or merge arguments merely for visual uniformity.
 - Keep section-title capitalization consistent and titles short and accurate. A notation section may use `We denote ...` and need not be forced onto the first page. Define local notation near its first use; do not front-load symbols that readers will need much later.
-- For chapter and section headings that name topics, prefer concise noun phrases without an initial `The` when the shorter title reads naturally: `Geometry and cohomology of a cubic fourfold`, `Image of the period map`. Judge each heading in context. An article can help identify a particular construction or theorem, and conventional titles such as `The Torelli theorem` remain acceptable. Preserve necessary internal articles, singular or plural meaning, and mathematical scope. Apply normal grammar to headings written as sentences. Review nearby headings for consistency rather than deleting articles mechanically.
+- Use short noun phrases to name topics and cases in paper headings. Examples include `Geometry and cohomology of a cubic fourfold`, `Image of the period map`, and `The case $n=1$`. Omit an initial `The` when the shorter title reads naturally. Keep articles that help identify a particular case, construction, or theorem, as in `The Torelli theorem`.
 
 ## Statements and exposition
 
 State the objects, main result, and precise range early. Distinguish a full space from a component, a numerical lattice from a quotient at a fixed polarization, and a general assertion from one with extra assumptions. The abstract and introduction must not broaden the theorem. Separate established results, conditional claims, constructions, examples, and conjectures.
 
-The introduction should explain the concrete addition to prior work and the main mathematical dependencies. It should not become a step-by-step proof. In the body, give definitions and arguments where needed and show where an important hypothesis is used. A familiar correct example may precede an abstract definition if it explains the definition; an example is not required for every definition and cannot replace the definition or proof.
+The introduction should explain the concrete addition to prior work. A proof overview explains the main ideas and why they work. A guide to the sections, when useful, helps readers locate results and arguments. In the body, give definitions and arguments where needed and show where an important hypothesis is used. A familiar correct example may precede an abstract definition if it explains the definition; an example is not required for every definition and cannot replace the definition or proof.
 
-Select environments by mathematical role and retrieval needs, not by proof length or desired emphasis. A theorem normally states a principal or substantial structural result; a proposition is an independent useful assertion; a lemma supports an argument, even if technically central; a corollary follows with a brief deduction whose source is stated. An immediate consequence never used later may remain in prose. Preserve existing environments during local revision.
+When a theorem or proposition needs context, give it in one or two sentences before the statement. Identify the relevant construction, the question the result answers, or how a later argument uses it.
+
+State the objects, hypotheses, and conclusions in the theorem or proposition under the established conventions. Explain the reasoning in the proof. Use numbered parts for distinct claims or cases when this makes the result easier to follow or cite. State shared hypotheses before the list and place any additional condition with the part it governs. Keep a single short assertion in continuous prose.
+
+Select environments by mathematical role and ease of reference. Give an intermediate result its own statement when it is independently useful, will be cited later, or clarifies the dependencies in the proof. Keep identities and calculations used in only one deduction in the proof. A theorem normally states a principal or substantial structural result; a proposition is an independent useful assertion; a lemma supports an argument, even if technically central; a corollary follows with a brief deduction whose source is stated. An immediate consequence never used later may remain in prose. Preserve existing environments during local revision.
 
 Use a remark selectively for a substantive mathematical explanation, distinction, equivalent formulation, boundary, counterexample, or relation to the literature. Remarks can carry important viewpoints and observations worth retaining or referring to; support their claims by reasoning or sources. Use ordinary prose for local transitions and footnotes or margin notes for brief reminders. A new nontrivial assertion indispensable to the proof normally belongs in a lemma or proposition with a proof. Retain useful existing remarks; do not silently add, remove, or relabel them in a language pass.
 
@@ -96,6 +107,10 @@ These are conditional examples, not replacement commands. Letters and bracketed 
 | `This provides a robust and complete framework for [topic].` | State the particular theorem, classification, or criterion obtained. Retain completeness only if established. |
 | `Combining A and B, we obtain [claim].` | `By A and B, [claim].` Keep `combining` when an actual combination of constructions or objects is involved. |
 | `A natural, explicit, or distinguished basis of $W$ is given by [vectors].` | Preserve `A basis of $W$ is given by [vectors]` when those added properties are not established and needed. |
+| `At $b=b_0$, [claim].` | If this introduces a case, write `If $b=b_0$, [claim].` Use `at` for evaluation at a point. |
+| `With $v=\cdots$, [claim].` | When choosing $v$ and drawing a conclusion, write `If we let $v=\cdots$, [claim].` |
+| `This vanishing gives [claim].` | If the reference is unclear, write `Since $A=0$, [claim].` with the actual vanishing identity, or cite its number. |
+| `Hodge-boundary restriction` | State the condition on the weights or cite the precise result. |
 
 ## Choosing a more precise expression
 
@@ -103,7 +118,13 @@ Mathematical meaning and established terminology govern each choice.
 
 | Expression to examine | Preferred choice or decision |
 | --- | --- |
-| `put` | Normally `let` when introducing notation. |
+| `put`, `set` when introducing notation | Use `let` for a choice, `write` for shorthand, or `denote` to name an object. |
+| Generic `constituent` | Name the relation, for example `irreducible summand` or `irreducible subquotient`. |
+| Generic `input` or `external input` | State the hypothesis, write the identity, or cite the result used. |
+| Routine `substitute` or `substitution` | Give the resulting formula or state which relations imply it. Specify the substitution when the expression or direction matters. |
+| `attain` in statements of bounds or equality cases | State where equality holds or give an example with the stated value. Preserve any existence assertion. |
+| `specialize` when fixing a parameter | State the choice directly, for example `Let $n=3$.` |
+| Repeated `factor` after a product decomposition | Refer to the object by its symbol when the decomposition is clear. |
 | `unchanged` | `does not change` or `is not changed`, with the operation specified; `fixed` only in its intended mathematical sense. |
 | `ingredient` | `result`, `fact`, `lemma`, or `We use ...`. |
 | `nevertheless` | A simple `but` or `however`, if a contrast is needed. |
@@ -123,23 +144,34 @@ Mathematical meaning and established terminology govern each choice.
 | `the equality above` | Name or cite the equality if needed, or state the implication directly. |
 | `item (n)`, `equation (n)` | The number alone if its kind is clear. |
 | `gives rise to`, `serves to` | An accurate verb such as `defines`, `implies`, `computes`, `records`, or `describes`; retain an established accurate expression. |
+| `auxiliary` | Use the existing name or symbol. When the purpose matters, state it, for example `We use $H$ to bound the index.` |
+| `yield` | State the precise relation. A hypothesis may imply a conclusion, a construction may define an object, and a computation may determine a value. |
+| `read`, `read off` | State the formula, value, or interpretation directly. For example, write `By (3), the coefficient of $t$ is $2$.` |
+| `handles`, `supplies`, `translates to` | State which cases the argument covers, what a cited theorem proves, or what relation the change of notation preserves. Keep a precise technical use when it carries mathematical information. |
 
 ## Full preference list: how to use the groups
 
 The following classifications express the author's word preferences. Apply each to its actual use in the sentence.
 
-- `Avoid`: avoid vague, inflated, or metaphorical use; a precise technical use may be valid.
+- `Avoid`: exclude the listed uses from new or revised prose within the requested scope.
 - `Limit`: use when it contributes information or marks a genuine logical relation.
 - `Context`: often a necessary mathematical term, quantifier, or connective; check its meaning before changing it.
 
-When an accurate `Context` expression fits the established prose, prefer it over an equally accurate `Limit` alternative. This does not require replacing an existing accurate `Limit` expression. Preserve quotations, titles, names, hypotheses, quantifiers, citation scope, and precise terminology. Do not try to eliminate every listed occurrence.
+Check new and revised prose for `Avoid` entries before delivery. Recast each listed use in context. Preserve quotations, titles, proper names, established technical senses, and wording the author explicitly asks to keep. Preserve hypotheses, quantifiers, and citation scope.
+
+Prefer an equally accurate and natural `Context` expression when choosing new wording. An existing accurate `Limit` expression may stand.
 
 If `a calculation` or `a comparison` is vague, name what is calculated or which relation is established. Keep precise uses and technical compatibility terms such as `equivariant`. Use `identify` when an identification is the conclusion, and a more specific relation when equality, isomorphism, conjugacy, or distinction is what is proved. Avoid `unchanged` in the author's prose; `fixed` is not an automatic synonym for `does not change`.
 
 ## Avoid
 
+- `auxiliary`, `auxiliaries`, and the misspelling `auxilary`
+- `yield`, `yields`, `yielded`, `yielding`
+- `read`, `reads`, `reading`, including `the equation reads`, `can be read as`, and `read off`
 - `unchanged`
 - `ingredient`
+- `constituent` as a generic name for a summand or subquotient
+- `input`, `external input` as generic names for a hypothesis, cited result, or identity
 - `prune`
 - `pruning`
 - `pipeline`
@@ -229,7 +261,11 @@ If `a calculation` or `a comparison` is vague, name what is calculated or which 
 
 ## Limit
 
-- `put`
+- `put`, `set` when introducing notation
+- `substitute`, `substitution` as routine transitions
+- `attain` in routine statements of bounds or equality cases
+- `specialize` when simply fixing a parameter
+- `factor` in repeated references to the objects in a stated product decomposition
 - `nevertheless`
 - `relevant`
 - `enlargement`
@@ -556,7 +592,7 @@ If `a calculation` or `a comparison` is vague, name what is calculated or which 
 - `procedure`
 - `implementation`
 - `optimize`
-- `input`
+- `input` in its technical sense, such as the data supplied to an algorithm
 - `output`
 - `encode`
 - `new`
@@ -623,7 +659,6 @@ If `a calculation` or `a comparison` is vague, name what is calculated or which 
 - `heuristically`
 - `seemingly`
 - `provide`
-- `yield`
 - `lead to`
 - `give`
 - `establish`

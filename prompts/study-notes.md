@@ -82,7 +82,7 @@ Identify a proof outline as such and supply its main steps and sources for omitt
 
 For long arguments, organize intermediate claims around the goal. Construct important maps with their sources and targets, justify changes of base or replacements, and establish the relevant well-definedness, choice independence, and compatibility. Keep existence, characterization, and verification distinct. Use formulas, calculations, diagrams, or short intermediate results when they make a compressed step easier to follow.
 
-Preserve useful mathematical guidance from textbooks: why a construction is chosen, where assumptions matter, how results connect, and how abstract statements lead to concrete calculations. Select examples, counterexamples, or alternative proofs for what they explain. Expand identifiable missing steps or applications according to the reader's needs, rather than matching a textbook's length or reproducing all its background theory.
+Preserve useful mathematical guidance from textbooks: why a construction is chosen, where assumptions matter, how results connect, and how abstract statements lead to concrete calculations. For an important construction whose purpose is not apparent, explain which of its properties allows the next step. Select examples, counterexamples, or alternative proofs for what they explain. Expand identifiable missing steps or applications according to the reader's needs, rather than matching a textbook's length or reproducing all its background theory.
 
 ## Compare and integrate sources
 
