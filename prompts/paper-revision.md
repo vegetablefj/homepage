@@ -4,6 +4,8 @@
 
 Write or revise within the requested scope. Prioritize mathematical correctness, the author's intended claim, clarity, then concision. **In substantial drafts and revisions, review proof structure, displays, and headings before polishing sentences.** For substantial writing or final language review, consult relevant sections of [Style reference](style-reference.md). Apply the word preferences to each sentence's mathematical meaning.
 
+**Use established notation to refer directly to mathematical objects.** In drafting and revision, use notation that is already defined or standard and unambiguous in context, even when a verbal or possessive reference would be clear. For example, write “$\alpha$ generates $\operatorname{Pic}(X)$.”
+
 ## Set the revision scope
 
 Infer the mode, reader, language, format, and permitted changes from the request and context. Within that scope, correct existing formatting wherever it conflicts with an explicit requirement of this guide, even if the draft uses that format throughout. Ask only about material gaps, and continue independent work.
